@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Pembelajaran Interaktif - Teks Prosedur X - Siti Fatimah, S.Pd</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome untuk ikon menarik -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght=300;400;500;600;700;800&display=swap');
+        
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #0f172a;
+            overflow: hidden;
+        }
+
+        /* Memaksa Rasio Aspek 16:9 pada Layar Desktop Besar */
+        @media (min-width: 1024px) {
+            .ratio-16-9-container {
+                aspect-ratio: 16 / 9;
+                max-height: 95vh;
+                width: 100%;
+            }
+        }
+
+        /* Custom Scrollbar Premium untuk panel kiri */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(30, 41, 59, 0.5);
+            border-radius: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(20, 184, 166, 0.5);
+            border-radius: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: rgba(20, 184, 166, 0.8);
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-2 md:p-4 bg-gradient-to-br from-slate-950 via-slate-900 to-teal-950">
+
+    <!-- Container Utama dengan Rasio 16:9 -->
+    <div class="ratio-16-9-container w-full max-w-7xl bg-slate-900/90 backdrop-blur-xl border border-slate-800 rounded-2xl shadow-2xl overflow-hidden flex flex-col lg:flex-row animate-fade-in">
+        
+        <!-- ================= SEPARUH KIRI: PANEL INTERAKTIF (Tujuan, Materi, Evaluasi, AI) ================= -->
+        <div class="w-full lg:w-1/2 flex flex-col h-full border-r border-slate-800">
+            
+            <!-- Header Panel / Identitas Guru & Sekolah -->
+            <div class="p-4 bg-gradient-to-r from-teal-950 to-slate-900 border-b border-teal-900/50 flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-xl bg-teal-600 flex items-center justify-center text-white shadow-lg shadow-teal-500/20">
+                        <i class="fa-solid fa-file-pen text-xl animate-pulse"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xs font-bold text-teal-400 tracking-wider uppercase">Media Pembelajaran Bahasa Indonesia</h1>
+                        <h2 class="text-base font-extrabold text-white leading-tight">Menyusun Teks Prosedur</h2>
+                    </div>
+                </div>
+                <!-- Badge Kelas X Fase E -->
+                <span class="px-2.5 py-1 text-xs font-bold bg-teal-500/10 text-teal-300 border border-teal-500/20 rounded-full">
+                    Kelas X (Fase E)
+                </span>
+            </div>
+
+            <!-- Identitas Penyusun (Siti Fatimah, S.Pd) -->
+            <div class="px-4 py-2 bg-slate-950/60 border-b border-slate-800 flex items-center justify-between text-xs text-slate-400">
+                <div class="flex items-center space-x-2">
+                    <i class="fa-solid fa-user-tie text-teal-400"></i>
+                    <span>Penyusun: <strong class="text-slate-200">Siti Fatimah, S.Pd</strong></span>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <i class="fa-solid fa-school text-teal-400"></i>
+                    <span class="text-slate-300">SMA Maarif Banyuresmi</span>
+                </div>
+            </div>
+
+            <!-- Tab Navigasi Fitur -->
+            <div class="flex border-b border-slate-800 bg-slate-900/50 p-1 gap-1">
+                <button onclick="switchTab('tujuan')" id="tab-tujuan" class="tab-btn flex-1 py-2.5 px-2 text-xs md:text-xs font-semibold rounded-lg text-teal-400 bg-teal-950/40 border border-teal-900/40 transition-all duration-200">
+                    <i class="fa-solid fa-bullseye mr-1"></i> Tujuan
+                </button>
+                <button onclick="switchTab('materi')" id="tab-materi" class="tab-btn flex-1 py-2.5 px-2 text-xs md:text-xs font-semibold rounded-lg text-slate-400 hover:text-slate-200 transition-all duration-200">
+                    <i class="fa-solid fa-book-open mr-1"></i> Uraian Materi
+                </button>
+                <button onclick="switchTab('evaluasi')" id="tab-evaluasi" class="tab-btn flex-1 py-2.5 px-2 text-xs md:text-xs font-semibold rounded-lg text-slate-400 hover:text-slate-200 transition-all duration-200">
+                    <i class="fa-solid fa-circle-question mr-1"></i> 10 Soal Evaluasi
+                </button>
+                <button onclick="switchTab('ai')" id="tab-ai" class="tab-btn flex-1 py-2.5 px-2 text-xs md:text-xs font-semibold rounded-lg text-amber-400 border border-transparent hover:border-amber-500/20 transition-all duration-200">
+                    <i class="fa-solid fa-wand-magic-sparkles mr-1"></i> ✨ Tanya AI
+                </button>
+            </div>
+
+            <!-- Konten Dinamis (Scrollable) -->
+            <div class="flex-1 overflow-y-auto p-5 custom-scrollbar bg-slate-900/30">
+                
+                <!-- KONTEN 1: TUJUAN PEMBELAJARAN -->
+                <div id="content-tujuan" class="space-y-4 tab-content">
+                    <div class="p-4 bg-teal-950/20 rounded-xl border border-teal-900/30">
+                        <h3 class="text-sm font-bold text-teal-300 uppercase tracking-wider mb-2 flex items-center">
+                            <i class="fa-solid fa-compass mr-2"></i> Capaian Pembelajaran (Fase E)
+                        </h3>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            Peserta didik mampu menulis gagasan, pikiran, pandangan, arahan, atau pesan tertulis untuk berbagai tujuan secara logis, kritis, dan kreatif dalam bentuk teks prosedur yang sistematis.
+                        </p>
+                    </div>
+
+                    <div class="space-y-3">
+                        <h3 class="text-sm font-bold text-slate-200 uppercase tracking-wider flex items-center">
+                            <i class="fa-solid fa-circle-check text-emerald-400 mr-2"></i> Tujuan Kegiatan Belajar:
+                        </h3>
+                        
+                        <div class="flex items-start space-x-3 p-3 bg-slate-850 rounded-xl border border-slate-800">
+                            <div class="w-6 h-6 rounded-full bg-emerald-500/10 text-emerald-400 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">
+                                1
+                            </div>
+                            <p class="text-xs md:text-sm text-slate-300">
+                                Peserta didik mampu menganalisis <strong>struktur pembangun teks prosedur</strong> (pernyataan umum/tujuan, tahapan/langkah-langkah, dan penegasan ulang) secara kritis.
+                            </p>
+                        </div>
+
+                        <div class="flex items-start space-x-3 p-3 bg-slate-850 rounded-xl border border-slate-800">
+                            <div class="w-6 h-6 rounded-full bg-emerald-500/10 text-emerald-400 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">
+                                2
+                            </div>
+                            <p class="text-xs md:text-sm text-slate-300">
+                                Peserta didik dapat mengidentifikasi dan menggunakan <strong>kaidah kebahasaan</strong> teks prosedur (kata kerja imperatif, kata teknis, konjungsi temporal, dan kalimat persuasif).
+                            </p>
+                        </div>
+
+                        <div class="flex items-start space-x-3 p-3 bg-slate-850 rounded-xl border border-slate-800">
+                            <div class="w-6 h-6 rounded-full bg-emerald-500/10 text-emerald-400 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">
+                                3
+                            </div>
+                            <p class="text-xs md:text-sm text-slate-300">
+                                Peserta didik mampu merancang dan mempraktikkan penyusunan teks prosedur yang fungsional dengan panduan visualisasi interaktif **3D / AR**.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Petunjuk Belajar -->
+                    <div class="p-3.5 bg-amber-500/10 border border-amber-500/20 rounded-xl text-amber-200/90 text-xs">
+                        <h4 class="font-bold flex items-center mb-1"><i class="fa-solid fa-circle-info mr-1.5"></i> PETUNJUK AKTIVITAS</h4>
+                        Amati objek instruksional atau proses kerja visual di panel 3D sebelah kanan, kemudian gunakan objek tersebut sebagai inspirasi/bahan dasar untuk menyusun teks prosedur yang logis pada tab latihan atau kuis.
+                    </div>
+                </div>
+
+                <!-- KONTEN 2: URAIAN MATERI -->
+                <div id="content-materi" class="space-y-6 tab-content hidden">
+                    
+                    <!-- Pengantar Teks Prosedur -->
+                    <div class="border-l-4 border-teal-500 pl-4 py-1">
+                        <h3 class="text-base font-bold text-white">Apa itu Teks Prosedur?</h3>
+                        <p class="text-xs md:text-sm text-slate-300 mt-1 leading-relaxed">
+                            Teks prosedur adalah jenis teks yang memberikan petunjuk, instruksi, atau langkah-langkah secara urut dan logis untuk melakukan, menggunakan, atau membuat sesuatu hingga mencapai tujuan yang diinginkan.
+                        </p>
+                    </div>
+
+                    <!-- Struktur Teks Prosedur -->
+                    <div class="space-y-3">
+                        <h4 class="text-sm font-bold text-teal-400 uppercase tracking-wider flex items-center">
+                            <i class="fa-solid fa-sitemap mr-2"></i> 1. Struktur Pembangun Teks Prosedur
+                        </h4>
+                        
+                        <div class="grid grid-cols-1 gap-3">
+                            <div class="p-3 bg-slate-950/40 rounded-xl border border-slate-800/80 flex items-start space-x-3">
+                                <div class="p-2 bg-teal-500/10 text-teal-400 rounded-lg text-xs font-bold">1</div>
+                                <div>
+                                    <span class="text-xs font-bold text-teal-300 block">Pernyataan Umum (Tujuan)</span>
+                                    <p class="text-xs text-slate-400 mt-0.5">Berisi pengantar, penjelasan singkat mengenai apa yang akan dibuat atau dilakukan, serta tujuan penulisan petunjuk tersebut.</p>
+                                </div>
+                            </div>
+                            <div class="p-3 bg-slate-950/40 rounded-xl border border-slate-800/80 flex items-start space-x-3">
+                                <div class="p-2 bg-teal-500/10 text-teal-400 rounded-lg text-xs font-bold">2</div>
+                                <div>
+                                    <span class="text-xs font-bold text-teal-300 block">Alat dan Bahan (Opsional)</span>
+                                    <p class="text-xs text-slate-400 mt-0.5">Daftar material, perlengkapan, atau bahan beserta takaran yang dibutuhkan. Sifatnya opsional (biasanya ada pada resep kuliner atau kerajinan tangan).</p>
+                                </div>
+                            </div>
+                            <div class="p-3 bg-slate-950/40 rounded-xl border border-slate-800/80 flex items-start space-x-3">
+                                <div class="p-2 bg-teal-500/10 text-teal-400 rounded-lg text-xs font-bold">3</div>
+                                <div>
+                                    <span class="text-xs font-bold text-teal-300 block">Tahapan (Langkah-langkah)</span>
+                                    <p class="text-xs text-slate-400 mt-0.5">Inti petunjuk yang disusun secara berurutan, logis, sistematis, dan menggunakan bahasa yang mudah dipahami pembaca.</p>
+                                </div>
+                            </div>
+                            <div class="p-3 bg-slate-950/40 rounded-xl border border-slate-800/80 flex items-start space-x-3">
+                                <div class="p-2 bg-teal-500/10 text-teal-400 rounded-lg text-xs font-bold">4</div>
+                                <div>
+                                    <span class="text-xs font-bold text-teal-300 block">Penegasan Ulang (Penutup)</span>
+                                    <p class="text-xs text-slate-400 mt-0.5">Berisi kesimpulan, manfaat, atau harapan apabila langkah-langkah di atas dilakukan dengan baik dan benar.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kebahasaan Teks Prosedur -->
+                    <div class="space-y-3 p-4 bg-teal-950/10 rounded-xl border border-teal-900/30">
+                        <h4 class="text-sm font-bold text-emerald-400 uppercase tracking-wider flex items-center">
+                            <i class="fa-solid fa-language mr-2"></i> 2. Kaidah Kebahasaan Utama
+                        </h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-2">
+                            <div class="p-2.5 bg-slate-950/60 rounded-lg border border-slate-800">
+                                <strong class="text-xs text-emerald-400">Kata Kerja Imperatif</strong>
+                                <p class="text-[11px] text-slate-300 mt-1">Kata kerja perintah (akhiran -kan, -i, -lah). Contoh: <em>pastikan, tuangkan, potonglah</em>.</p>
+                            </div>
+                            <div class="p-2.5 bg-slate-950/60 rounded-lg border border-slate-800">
+                                <strong class="text-xs text-emerald-400">Konjungsi Temporal</strong>
+                                <p class="text-[11px] text-slate-300 mt-1">Kata hubung urutan waktu. Contoh: <em>lalu, kemudian, setelah itu, selanjutnya</em>.</p>
+                            </div>
+                            <div class="p-2.5 bg-slate-950/60 rounded-lg border border-slate-800">
+                                <strong class="text-xs text-emerald-400">Kata Teknis</strong>
+                                <p class="text-[11px] text-slate-300 mt-1">Istilah khusus yang sesuai dengan topik yang dibahas (misal teknologi: <em>unduh, instal, klik</em>).</p>
+                            </div>
+                            <div class="p-2.5 bg-slate-950/60 rounded-lg border border-slate-800">
+                                <strong class="text-xs text-emerald-400">Kalimat Persuasif</strong>
+                                <p class="text-[11px] text-slate-300 mt-1">Kalimat ajakan atau imbauan halus. Contoh: <em>Alangkah baiknya bila Anda menjaga...</em></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contoh Analisis -->
+                    <div class="p-4 bg-slate-950/40 rounded-xl border border-slate-800">
+                        <span class="text-xs font-bold text-amber-400 uppercase tracking-wider block mb-2"><i class="fa-solid fa-feather-pointed"></i> Contoh Sederhana</span>
+                        <div class="text-xs text-slate-300 space-y-1">
+                            <strong class="text-slate-100">Judul: Cara Mematikan Laptop yang Benar</strong>
+                            <p class="text-slate-400 italic">"Mematikan laptop dengan sistematis penting untuk menjaga kesehatan perangkat keras Anda." (Tujuan)</p>
+                            <p class="text-slate-400 pl-2">1. Pastikan semua dokumen dan aplikasi aktif telah disimpan dan ditutup.<br>
+                            2. Klik menu <strong class="text-teal-400">Start</strong> di pojok kiri bawah.<br>
+                            3. Pilih ikon daya lalu tekan <strong class="text-rose-400">Shut Down</strong>.<br>
+                            4. Tunggu lampu indikator padam sebelum menutup layar laptop.</p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- KONTEN 3: EVALUASI PILIHAN GANDA (10 SOAL TEKS PROSEDUR) -->
+                <div id="content-evaluasi" class="space-y-6 tab-content hidden">
+                    
+                    <!-- Panduan / Statistik Skor -->
+                    <div class="p-4 bg-slate-950/60 rounded-xl border border-slate-800 flex items-center justify-between">
+                        <div>
+                            <h4 class="text-xs font-bold text-teal-400 uppercase">Evaluasi Kompetensi</h4>
+                            <p class="text-xs text-slate-400">Kerjakan 10 soal pilihan ganda di bawah ini dengan cermat.</p>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-xs text-slate-400 block">Skor Saat Ini:</span>
+                            <span id="score-display" class="text-lg font-extrabold text-teal-400">0 / 100</span>
+                        </div>
+                    </div>
+
+                    <!-- container Soal -->
+                    <div id="quiz-container" class="space-y-6">
+                        <!-- Soal akan di-generate menggunakan JS agar clean -->
+                    </div>
+
+                    <!-- Tombol Cek Hasil -->
+                    <div class="pt-2 text-center pb-6">
+                        <button onclick="calculateScore()" class="w-full py-3 px-6 bg-gradient-to-r from-teal-600 to-teal-700 hover:from-teal-500 hover:to-teal-600 text-white font-bold text-sm rounded-xl shadow-lg shadow-teal-600/20 transition-all duration-200">
+                            <i class="fa-solid fa-square-poll-vertical mr-2"></i> Kumpulkan & Cek Nilai Evaluasi
+                        </button>
+                    </div>
+
+                    <!-- Modal Hasil Nilai -->
+                    <div id="result-modal" class="hidden p-5 bg-teal-950/50 border border-teal-500/40 rounded-xl space-y-3 animate-fade-in">
+                        <div class="text-center">
+                            <span class="text-3xl">🎉</span>
+                            <h3 class="text-base font-bold text-white mt-1">Hasil Evaluasi Anda</h3>
+                            <p id="result-text" class="text-xs text-slate-300 mt-1"></p>
+                        </div>
+                        <div class="flex justify-center space-x-2 py-2">
+                            <div class="px-4 py-2 bg-slate-900 rounded-lg text-center">
+                                <span class="text-xs text-slate-400 block">Benar</span>
+                                <span id="correct-count" class="text-lg font-bold text-emerald-400">0</span>
+                            </div>
+                            <div class="px-4 py-2 bg-slate-900 rounded-lg text-center">
+                                <span class="text-xs text-slate-400 block">Salah</span>
+                                <span id="wrong-count" class="text-lg font-bold text-rose-400">0</span>
+                            </div>
+                            <div class="px-4 py-2 bg-slate-900 rounded-lg text-center">
+                                <span class="text-xs text-slate-400 block">Nilai Akhir</span>
+                                <span id="final-score" class="text-lg font-extrabold text-teal-300">0</span>
+                            </div>
+                        </div>
+                        <p class="text-[10px] text-center text-teal-300/70 italic">Periksa pembahasan di bawah opsi setiap soal untuk pembelajaran mandiri.</p>
+                    </div>
+
+                </div>
+
+                <!-- KONTEN 4: INTEGRASI GEMINI API - TANYA AI -->
+                <div id="content-ai" class="space-y-4 tab-content hidden">
+                    <div class="p-4 bg-gradient-to-r from-amber-500/10 to-teal-500/10 rounded-xl border border-amber-500/20">
+                        <h3 class="text-sm font-bold text-amber-300 uppercase tracking-wider mb-2 flex items-center">
+                            <i class="fa-solid fa-wand-magic-sparkles mr-2"></i> ✨ Asisten AI Kebahasaan & Teks Prosedur
+                        </h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Hubungi asisten AI untuk menanyakan tentang penyusunan struktur teks prosedur, kaidah kebahasaan, atau memintanya membuat draf teks prosedur kreatif secara instan!
+                        </p>
+                    </div>
+
+                    <!-- Tombol Cepat (Saran Prompt) -->
+                    <div class="space-y-2">
+                        <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Saran Topik Instan:</span>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            <button onclick="askPresetPrompt('Tolong jelaskan secara mendalam tentang perbedaan kalimat imperatif, deklaratif, dan interogatif dalam teks prosedur beserta contohnya.')" class="p-2.5 bg-slate-950/40 hover:bg-slate-950/90 text-left border border-slate-800 hover:border-amber-500/30 rounded-xl text-[11px] text-slate-300 transition-all flex items-start space-x-2">
+                                <span>💡</span>
+                                <span>Perbedaan Kalimat Kebahasaan</span>
+                            </button>
+                            <button onclick="askPresetPrompt('Buatkan contoh draf teks prosedur fungsional yang menarik mengenai cara mengoperasikan teknologi terkini secara aman untuk siswa kelas X.')" class="p-2.5 bg-slate-950/40 hover:bg-slate-950/90 text-left border border-slate-800 hover:border-amber-500/30 rounded-xl text-[11px] text-slate-300 transition-all flex items-start space-x-2">
+                                <span>🎯</span>
+                                <span>Draf Teks Prosedur Teknologi</span>
+                            </button>
+                            <button onclick="askPresetPrompt('Bagaimana cara menyusun tahapan atau langkah-langkah yang logis dan tidak membingungkan pembaca dalam teks prosedur kompleks?')" class="p-2.5 bg-slate-950/40 hover:bg-slate-950/90 text-left border border-slate-800 hover:border-amber-500/30 rounded-xl text-[11px] text-slate-300 transition-all flex items-start space-x-2">
+                                <span>📐</span>
+                                <span>Cara Menyusun Tahapan Logis</span>
+                            </button>
+                            <button onclick="askPresetPrompt('Berikan kuis singkat berdurasi cepat (3 pertanyaan) beserta pembahasannya tentang cara analisis struktur pembangun teks prosedur.')" class="p-2.5 bg-slate-950/40 hover:bg-slate-950/90 text-left border border-slate-800 hover:border-amber-500/30 rounded-xl text-[11px] text-slate-300 transition-all flex items-start space-x-2">
+                                <span>📝</span>
+                                <span>Kuis Singkat Analisis Teks</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Form Input Chat Kustom -->
+                    <div class="bg-slate-950/40 border border-slate-800 rounded-xl p-3 space-y-2">
+                        <textarea id="ai-user-input" rows="2" placeholder="Tuliskan pertanyaanmu... (Contoh: Apa saja contoh kata teknis di bidang teknologi informasi?)" class="w-full bg-slate-900 border border-slate-800 focus:border-amber-500/40 focus:ring-1 focus:ring-amber-500/20 text-xs text-slate-200 rounded-lg p-2.5 outline-none resize-none custom-scrollbar"></textarea>
+                        
+                        <div class="flex items-center justify-between">
+                            <span class="text-[10px] text-slate-500 flex items-center">
+                                <i class="fa-solid fa-bolt text-amber-400 mr-1"></i> Didukung oleh Gemini AI
+                            </span>
+                            <button onclick="sendAiQuery()" id="ai-send-btn" class="px-4 py-2 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold text-xs rounded-lg shadow-lg shadow-amber-500/10 transition-all flex items-center space-x-1.5">
+                                <i class="fa-solid fa-paper-plane"></i>
+                                <span>✨ Kirim Pertanyaan</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Tampilan Response dari AI -->
+                    <div id="ai-response-box" class="hidden border border-slate-800 bg-slate-950/30 rounded-xl p-4 space-y-2 animate-fade-in">
+                        <div class="flex items-center justify-between border-b border-slate-800/80 pb-2">
+                            <div class="flex items-center space-x-2">
+                                <div class="w-6 h-6 rounded-lg bg-amber-500/15 text-amber-400 flex items-center justify-center text-xs">
+                                    <i class="fa-solid fa-robot"></i>
+                                </div>
+                                <span class="text-xs font-bold text-slate-200">AI Tutor Bahasa</span>
+                            </div>
+                            <span class="text-[9px] text-amber-400/80 uppercase tracking-widest font-semibold flex items-center">
+                                <i class="fa-solid fa-check-double mr-1 animate-pulse"></i> Jawaban Siap
+                            </span>
+                        </div>
+                        <!-- Tempat teks AI dimasukkan -->
+                        <div id="ai-text-output" class="text-xs text-slate-300 leading-relaxed space-y-2 custom-scrollbar max-h-96 overflow-y-auto pr-1">
+                            <!-- Diisi oleh JS -->
+                        </div>
+                    </div>
+
+                    <!-- Loading state indicator -->
+                    <div id="ai-loading" class="hidden p-8 flex flex-col items-center justify-center space-y-3 bg-slate-950/20 rounded-xl border border-dashed border-slate-800">
+                        <div class="relative w-10 h-10">
+                            <div class="absolute inset-0 rounded-full border-2 border-amber-500/20"></div>
+                            <div class="absolute inset-0 rounded-full border-2 border-t-amber-500 animate-spin"></div>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-xs font-bold text-amber-300">✨ Gemini sedang menyusun penjelasan...</p>
+                            <p class="text-[10px] text-slate-400 mt-1">Menyusun materi teks prosedur yang paling mudah dipahami...</p>
+                        </div>
+                    </div>
+
+                    <!-- Error Alert -->
+                    <div id="ai-error" class="hidden p-4 bg-rose-500/10 border border-rose-500/20 text-rose-300 rounded-xl text-xs flex items-start space-x-3">
+                        <i class="fa-solid fa-circle-exclamation text-rose-400 text-base shrink-0"></i>
+                        <div>
+                            <strong class="block mb-0.5 font-bold">Koneksi Gagal</strong>
+                            <span id="ai-error-message">Terjadi kesalahan saat menghubungi server AI. Pastikan Anda terhubung ke internet dan coba lagi beberapa saat lagi.</span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ================= SEPARUH KANAN: SIMULASI 3D / AR (FULL HEIGHT IFRAME) ================= -->
+        <div class="w-full lg:w-1/2 h-64 lg:h-full relative bg-slate-950 flex flex-col justify-between">
+            
+            <!-- Header Label Area 3D -->
+            <div class="absolute top-3 left-3 z-10 bg-slate-900/80 backdrop-blur border border-slate-700 px-3 py-1.5 rounded-lg flex items-center space-x-2 shadow-lg pointer-events-none">
+                <span class="w-2.5 h-2.5 rounded-full bg-teal-500 animate-ping"></span>
+                <span class="text-[11px] font-bold text-slate-200 tracking-wide uppercase flex items-center">
+                    <i class="fa-solid fa-vr-cardboard mr-1.5 text-teal-400"></i> Ruang Simulasi 3D & AR
+                </span>
+            </div>
+
+            <!-- Tombol Navigasi Alternatif Terintegrasi -->
+            <div class="absolute top-3 right-3 z-10 flex space-x-1.5">
+                <a href="https://asblr.com/pe7GUin" target="_blank" class="bg-teal-600/90 hover:bg-teal-500 text-white px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center transition-all shadow-md">
+                    <i class="fa-solid fa-up-right-from-square mr-1"></i> Buka Fullscreen
+                </a>
+            </div>
+
+            <!-- Iframe Interaktif untuk Assemblr Edu -->
+            <div class="w-full h-full flex-1">
+                <iframe 
+                    id="assemblr-iframe"
+                    src="https://asblr.com/pe7GUin" 
+                    class="w-full h-full border-0"
+                    allowfullscreen 
+                    allow="xr-spatial-tracking; autoplay; camera; microphone; vr"
+                    loading="lazy">
+                </iframe>
+            </div>
+
+            <!-- Footer Area 3D -->
+            <div class="p-3 bg-slate-900/95 border-t border-slate-800/85 flex items-center justify-between text-[11px] text-slate-400">
+                <div class="flex items-center space-x-1.5">
+                    <i class="fa-solid fa-code-fork text-teal-400"></i>
+                    <span>Tipe Model: <strong>Model Proses Instruksional (AR)</strong></span>
+                </div>
+                <div class="flex items-center space-x-1">
+                    <span>Dipersembahkan oleh: <strong class="text-slate-300">SMA Maarif</strong></span>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Script fungsionalitas media -->
+    <script>
+        // Data Soal Evaluasi Teks Prosedur (10 Soal Pilihan Ganda dengan 5 Opsi & Jawaban Benar)
+        const quizData = [
+            {
+                id: 1,
+                question: "Struktur teks prosedur yang berisi pengantar umum, maksud, atau hasil akhir yang ingin dicapai dari keseluruhan langkah adalah...",
+                options: ["Langkah-langkah", "Alat dan Bahan", "Tujuan", "Penegasan Ulang", "Lampiran"],
+                correct: 2, // Tujuan
+                explanation: "Tujuan merupakan struktur awal teks prosedur yang berfungsi sebagai pengantar umum tentang hal yang akan dilakukan atau dibuat."
+            },
+            {
+                id: 2,
+                question: "Kalimat dalam teks prosedur yang berfungsi memerintahkan atau meminta pembaca melakukan sesuatu adalah...",
+                options: ["Kalimat Deklaratif", "Kalimat Imperatif", "Kalimat Interogatif", "Kalimat Retoris", "Kalimat Pasif"],
+                correct: 1, // Kalimat Imperatif
+                explanation: "Kalimat imperatif ditandai dengan kata kerja perintah yang memaksa atau meminta seseorang melakukan tindakan tertentu."
+            },
+            {
+                id: 3,
+                question: "Kata kerja berikut yang termasuk dalam bentuk kata kerja imperatif adalah...",
+                options: ["Melakukan", "Membuka", "Bukalah", "Terbuka", "Dibuka"],
+                correct: 2, // Bukalah
+                explanation: "Kata 'Bukalah' berakhiran partikel '-lah' yang merupakan penanda khusus kalimat perintah (imperatif)."
+            },
+            {
+                id: 4,
+                question: "Konjungsi temporal merupakan salah satu kaidah kebahasaan teks prosedur. Manakah konjungsi berikut yang menunjukkan fungsi temporal?",
+                options: ["Atau", "Meskipun", "Karena", "Selanjutnya", "Tetapi"],
+                correct: 3, // Selanjutnya
+                explanation: "Konjungsi temporal digunakan untuk menyatakan urutan waktu (contoh: selanjutnya, kemudian, setelah itu, lalu)."
+            },
+            {
+                id: 5,
+                question: "Bagian struktur teks prosedur yang memuat informasi tentang peralatan atau material yang bersifat opsional adalah...",
+                options: ["Tujuan", "Alat dan Bahan", "Langkah-langkah", "Penegasan Ulang", "Ringkasan"],
+                correct: 1, // Alat dan Bahan
+                explanation: "Alat dan bahan bersifat opsional karena tidak semua teks prosedur (seperti prosedur menggunakan alat elektronik) membutuhkannya."
+            },
+            {
+                id: 6,
+                question: "Pernyataan: 'Sebaiknya simpan adonan di tempat yang teduh agar mengembang maksimal.' Pernyataan tersebut menggunakan kebahasaan jenis...",
+                options: ["Kalimat Persuasif / Saran", "Kalimat Deklaratif", "Konjungsi Pertentangan", "Kata Kerja Pasif", "Konjungsi Sebab-Akibat"],
+                correct: 0, // Kalimat Persuasif / Saran
+                explanation: "Penggunaan kata 'sebaiknya' bertujuan untuk membujuk, menyarankan, atau mengarahkan pembaca secara persuasif."
+            },
+            {
+                id: 7,
+                question: "Dalam teks prosedur teknologi: 'Langkah pertama, pasang kabel adaptor ke stopkontak.' Kata teknis dalam kalimat tersebut adalah...",
+                options: ["Langkah pertama", "Kabel adaptor", "Pasang", "Ke", "Stopkontak"],
+                correct: 1, // Kabel adaptor
+                explanation: "Kabel adaptor merupakan istilah teknis khusus (kata teknis) yang lazim digunakan di bidang elektronika/kelistrikan."
+            },
+            {
+                id: 8,
+                question: "Penegasan ulang dalam teks prosedur biasanya diletakkan pada bagian...",
+                options: ["Awal teks", "Setelah judul sebelum tujuan", "Setelah alat dan bahan", "Akhir teks sebagai penutup", "Tengah langkah-langkah"],
+                correct: 3, // Akhir teks sebagai penutup
+                explanation: "Penegasan ulang berupa kesimpulan, harapan, atau apresiasi manfaat yang diletakkan di akhir teks sebagai penutup."
+            },
+            {
+                id: 9,
+                question: "Karakteristik penyusunan langkah-langkah dalam teks prosedur harus disajikan secara...",
+                options: ["Acak dan bervariasi", "Sistematis, urut, dan logis", "Puitis dan penuh kiasan", "Singkat tanpa konjungsi", "Bebas sesuai keinginan"],
+                correct: 1, // Sistematis, urut, dan logis
+                explanation: "Petunjuk pengerjaan sesuatu wajib disusun secara sistematis dan logis agar pembaca tidak melakukan kesalahan penafsiran."
+            },
+            {
+                id: 10,
+                question: "Manakah contoh judul teks prosedur di bawah ini yang berkaitan dengan tindakan pencegahan (preventif)?",
+                options: ["Cara Membuat Akun Instagram", "Cara Membersihkan Blender Sederhana", "Cara Mengaktifkan Autentikasi Dua Faktor", "Langkah-Langkah Mengisi Formulir Sekolah", "Cara Menghindari Penipuan Digital"],
+                correct: 4, // Cara Menghindari Penipuan Digital
+                explanation: "Judul 'Cara Menghindari Penipuan Digital' merupakan contoh teks prosedur yang bertujuan memberikan panduan preventif atau pencegahan bahaya."
+            }
+        ];
+
+        // Navigasi Tab
+        function switchTab(tabId) {
+            // Sembunyikan semua konten tab
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.add('hidden');
+            });
+            
+            // Hapus style aktif dari semua tombol tab
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.className = "tab-btn flex-1 py-2.5 px-2 text-xs md:text-xs font-semibold rounded-lg text-slate-400 hover:text-slate-200 transition-all duration-200";
+            });
+
+            // Tunjukkan konten aktif
+            document.getElementById(`content-${tabId}`).classList.remove('hidden');
+
+            // Tambahkan style aktif pada tombol terpilih
+            const activeBtn = document.getElementById(`tab-${tabId}`);
+            if (tabId === 'ai') {
+                activeBtn.className = "tab-btn flex-1 py-2.5 px-2 text-xs md:text-xs font-semibold rounded-lg text-amber-400 bg-amber-500/10 border border-amber-500/30 transition-all duration-200";
+            } else {
+                activeBtn.className = "tab-btn flex-1 py-2.5 px-2 text-xs md:text-xs font-semibold rounded-lg text-teal-400 bg-teal-950/40 border border-teal-900/40 transition-all duration-200";
+            }
+        }
+
+        // Fungsi Membangun Soal Kuis ke HTML
+        function buildQuiz() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = ""; // kosongkan
+
+            quizData.forEach((q, qIdx) => {
+                const questionBox = document.createElement('div');
+                questionBox.className = "p-4 bg-slate-950/40 rounded-xl border border-slate-800 space-y-3";
+                
+                // Judul / Pertanyaan Soal
+                const title = document.createElement('p');
+                title.className = "text-xs md:text-sm font-semibold text-slate-200 leading-relaxed";
+                title.innerHTML = `<span class="text-teal-400 font-bold mr-1">No. ${q.id}</span> ${q.question}`;
+                questionBox.appendChild(title);
+
+                // Opsi Jawaban (A-E)
+                const optionsList = document.createElement('div');
+                optionsList.className = "space-y-2 mt-2";
+                
+                const labels = ['A', 'B', 'C', 'D', 'E'];
+                
+                q.options.forEach((opt, optIdx) => {
+                    const labelWrap = document.createElement('label');
+                    labelWrap.className = "flex items-start space-x-3 p-2.5 bg-slate-900/50 hover:bg-teal-950/20 border border-slate-800 rounded-lg cursor-pointer transition-colors duration-150";
+                    
+                    const radio = document.createElement('input');
+                    radio.type = "radio";
+                    radio.name = `question-${q.id}`;
+                    radio.value = optIdx;
+                    radio.className = "mt-0.5 text-teal-600 focus:ring-teal-500 bg-slate-800 border-slate-700";
+                    
+                    const optText = document.createElement('span');
+                    optText.className = "text-xs text-slate-300 leading-tight";
+                    optText.innerHTML = `<strong class="text-teal-400 mr-1.5">${labels[optIdx]}.</strong> ${opt}`;
+                    
+                    labelWrap.appendChild(radio);
+                    labelWrap.appendChild(optText);
+                    optionsList.appendChild(labelWrap);
+                });
+
+                questionBox.appendChild(optionsList);
+
+                // Box Pembahasan / Feedback (Sembunyi secara default)
+                const feedbackBox = document.createElement('div');
+                feedbackBox.id = `feedback-${q.id}`;
+                feedbackBox.className = "hidden p-3 rounded-lg text-[11px] leading-relaxed";
+                questionBox.appendChild(feedbackBox);
+
+                container.appendChild(questionBox);
+            });
+        }
+
+        // Fungsi Kalkulasi Nilai Akhir
+        function calculateScore() {
+            let score = 0;
+            let correct = 0;
+            let wrong = 0;
+
+            quizData.forEach((q) => {
+                const checkedRadio = document.querySelector(`input[name="question-${q.id}"]:checked`);
+                const feedback = document.getElementById(`feedback-${q.id}`);
+                
+                feedback.classList.remove('hidden', 'bg-emerald-950/30', 'border-emerald-800/40', 'text-emerald-300', 'bg-rose-950/30', 'border-rose-850/40', 'text-rose-300');
+                
+                if (checkedRadio) {
+                    const userAns = parseInt(checkedRadio.value);
+                    if (userAns === q.correct) {
+                        score += 10;
+                        correct++;
+                        feedback.classList.add('bg-emerald-950/30', 'border', 'border-emerald-800/40', 'text-emerald-300');
+                        feedback.innerHTML = `<strong class="flex items-center text-emerald-400 mb-1"><i class="fa-solid fa-circle-check mr-1.5"></i> Benar!</strong> ${q.explanation}`;
+                    } else {
+                        wrong++;
+                        feedback.classList.add('bg-rose-950/30', 'border', 'border-rose-850/40', 'text-rose-300');
+                        feedback.innerHTML = `<strong class="flex items-center text-rose-400 mb-1"><i class="fa-solid fa-circle-xmark mr-1.5"></i> Salah!</strong> Jawaban benar: <strong>${['A','B','C','D','E'][q.correct]}</strong>. ${q.explanation}`;
+                    }
+                } else {
+                    wrong++;
+                    feedback.classList.add('bg-rose-950/30', 'border', 'border-rose-850/40', 'text-rose-300');
+                    feedback.innerHTML = `<strong class="flex items-center text-rose-400 mb-1"><i class="fa-solid fa-triangle-exclamation mr-1.5"></i> Belum Dijawab!</strong> Jawaban benar: <strong>${['A','B','C','D','E'][q.correct]}</strong>. ${q.explanation}`;
+                }
+            });
+
+            // Update Tampilan Skor Atas
+            document.getElementById('score-display').innerText = `${score} / 100`;
+
+            // Update Modal Detail Evaluasi
+            document.getElementById('correct-count').innerText = correct;
+            document.getElementById('wrong-count').innerText = wrong;
+            document.getElementById('final-score').innerText = score;
+            
+            let feedbackText = "";
+            if (score === 100) {
+                feedbackText = "Luar biasa sempurna! Anda telah menguasai struktur dan kaidah kebahasaan teks prosedur secara utuh.";
+            } else if (score >= 70) {
+                feedbackText = "Kerja bagus! Anda sudah memahami sebagian besar kaidah kebahasaan dengan sangat baik.";
+            } else {
+                feedbackText = "Jangan menyerah. Pelajari kembali ringkasan materi di tab sebelah kiri dan uji pemahaman Anda kembali.";
+            }
+            document.getElementById('result-text').innerText = feedbackText;
+            
+            // Tampilkan Modal Hasil
+            document.getElementById('result-modal').classList.remove('hidden');
+
+            // Gulir otomatis kembali ke area kuis atas agar user sadar ada pembaruan
+            document.getElementById('content-evaluasi').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // ================= GEMINI API INTEGRASI =================
+
+        // Fungsi Utama Hubungi Gemini dengan Exponential Backoff
+        async function callGeminiApi(promptText, systemInstruction) {
+            const apiKey = ""; // Disediakan oleh environment pada saat runtime
+            const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+            
+            const payload = {
+                contents: [
+                    { parts: [{ text: promptText }] }
+                ],
+                systemInstruction: {
+                    parts: [{ text: systemInstruction }]
+                }
+            };
+
+            let delay = 1000;
+            const maxRetries = 5;
+
+            for (let i = 0; i < maxRetries; i++) {
+                try {
+                    const response = await fetch(endpoint, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (response.ok) {
+                        const data = await response.json();
+                        return data.candidates?.[0]?.content?.parts?.[0]?.text;
+                    }
+                } catch (err) {
+                    // Sesuai instruksi: tidak mencatat kegagalan retry ke console
+                }
+                
+                // Exponential backoff delay
+                await new Promise(resolve => setTimeout(resolve, delay));
+                delay *= 2;
+            }
+            throw new Error("Gagal terhubung dengan Gemini API setelah 5 percobaan. Silakan periksa koneksi atau coba lagi nanti.");
+        }
+
+        // Fungsi Memproses Chat Prompt Kustom
+        async function sendAiQuery() {
+            const userInputArea = document.getElementById('ai-user-input');
+            const query = userInputArea.value.trim();
+            if (!query) return;
+
+            executeAiQuery(query);
+            userInputArea.value = ""; // Bersihkan input
+        }
+
+        // Fungsi Memproses Tombol Pintas
+        function askPresetPrompt(presetPrompt) {
+            executeAiQuery(presetPrompt);
+        }
+
+        // Fungsi Eksekusi Utama Alur AI
+        async function executeAiQuery(userQuery) {
+            const loadingSec = document.getElementById('ai-loading');
+            const responseSec = document.getElementById('ai-response-box');
+            const outputTextDiv = document.getElementById('ai-text-output');
+            const errorSec = document.getElementById('ai-error');
+            const sendBtn = document.getElementById('ai-send-btn');
+
+            // Set Loading state
+            loadingSec.classList.remove('hidden');
+            responseSec.classList.add('hidden');
+            errorSec.classList.add('hidden');
+            sendBtn.disabled = true;
+
+            const systemPrompt = `
+                Anda adalah "✨ Asisten Belajar Kebahasaan AI" yang cerdas, inspiratif, dan ramah untuk siswa kelas X SMA Maarif Banyuresmi.
+                Materi pembelajaran disiapkan oleh Ibu Siti Fatimah, S.Pd.
+                
+                Aturan & Fokus Respon Anda:
+                1. Materi Anda HANYA terfokus pada: Teks Prosedur Kelas X Fase E (Definisi, Struktur pembangun, Kebahasaan: kata kerja imperatif, kata teknis, konjungsi temporal, kalimat persuasif).
+                2. Bantu siswa menganalisis teks prosedur, membuat draf petunjuk, atau memberikan kuis analitis yang menantang.
+                3. Jawablah dengan bahasa Indonesia yang interaktif, santun, memotivasi, dan mudah dicerna oleh anak remaja SMA.
+                4. Gunakan bullet point atau nomor teratur saat menyajikan langkah-langkah draf teks prosedur agar sangat mudah dipelajari.
+                5. Selalu selipkan motivasi belajar di akhir jawaban Anda.
+            `;
+
+            try {
+                const rawResponse = await callGeminiApi(userQuery, systemPrompt);
+                
+                // Format teks response dengan mengubah markdown tebal ke tag HTML agar lebih cantik
+                const formattedHtml = formatAiResponse(rawResponse);
+                
+                outputTextDiv.innerHTML = formattedHtml;
+                
+                // Tampilkan Response Area
+                loadingSec.classList.add('hidden');
+                responseSec.classList.remove('hidden');
+
+            } catch (error) {
+                loadingSec.classList.add('hidden');
+                document.getElementById('ai-error-message').innerText = error.message;
+                errorSec.classList.remove('hidden');
+            } finally {
+                sendBtn.disabled = false;
+            }
+        }
+
+        // Helper untuk memformat teks markdown kasar dari AI ke HTML yang elegan
+        function formatAiResponse(text) {
+            if (!text) return "";
+            
+            // Konversi baris baru menjadi tag paragraf atau line break
+            let html = text
+                .replace(/\n\n/g, '</div><div class="mt-2.5">')
+                .replace(/\n/g, '<br>');
+
+            // Konversi format markdown bold (**teks**) menjadi strong dengan gaya amber
+            html = html.replace(/\*\*(.*?)\*\*/g, '<strong class="text-amber-400 font-bold">$1</strong>');
+            
+            // Konversi bullet points sederhana (* atau -) menjadi struktur list yang rapi
+            html = html.replace(/(?:^|<br>)\s*[-*]\s+(.*?)(?=<br>|$)/g, '<div class="flex items-start space-x-2 mt-1 pl-2"><span>•</span><span>$1</span></div>');
+
+            return `<div>${html}</div>`;
+        }
+
+        // Jalankan build kuis saat pertama kali dimuat
+        window.onload = function() {
+            buildQuiz();
+        };
+    </script>
+</body>
+</html>
